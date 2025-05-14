@@ -27,8 +27,11 @@ dataset_info:
   - name: vaqa
     num_bytes: 14608060
     num_examples: 9820
-  download_size: 40120202
-  dataset_size: 69018509
+  - name: tatdqa
+    num_bytes: 50294838
+    num_examples: 11349
+  download_size: 46419070
+  dataset_size: 119313347
 configs:
 - config_name: default
   data_files:
@@ -38,4 +41,6 @@ configs:
     path: data/convfinqa-*
   - split: vaqa
     path: data/vaqa-*
+  - split: tatdqa
+    path: data/tatdqa-*
 ---
