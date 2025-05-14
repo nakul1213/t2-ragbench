@@ -18,16 +18,16 @@ dataset_info:
   - name: __index_level_0__
     dtype: int64
   splits:
-  - name: vaqa
-    num_bytes: 14608060
-    num_examples: 9820
   - name: finqa
     num_bytes: 39799757
     num_examples: 8281
   - name: convfinqa
     num_bytes: 14610692
     num_examples: 3458
-  download_size: 38128506
+  - name: vaqa
+    num_bytes: 14608060
+    num_examples: 9820
+  download_size: 40120202
   dataset_size: 69018509
 configs:
 - config_name: default
