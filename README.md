@@ -24,8 +24,11 @@ dataset_info:
   - name: convfinqa
     num_bytes: 14610692
     num_examples: 3458
-  download_size: 18068405
-  dataset_size: 54410449
+  - name: vaqa
+    num_bytes: 14608060
+    num_examples: 9820
+  download_size: 20060101
+  dataset_size: 69018509
 configs:
 - config_name: default
   data_files:
@@ -33,4 +36,6 @@ configs:
     path: data/finqa-*
   - split: convfinqa
     path: data/convfinqa-*
+  - split: vaqa
+    path: data/vaqa-*
 ---
