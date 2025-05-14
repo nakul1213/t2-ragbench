@@ -21,11 +21,16 @@ dataset_info:
   - name: finqa
     num_bytes: 39799757
     num_examples: 8281
-  download_size: 12906468
-  dataset_size: 39799757
+  - name: convfinqa
+    num_bytes: 14610692
+    num_examples: 3458
+  download_size: 18068405
+  dataset_size: 54410449
 configs:
 - config_name: default
   data_files:
   - split: finqa
     path: data/finqa-*
+  - split: convfinqa
+    path: data/convfinqa-*
 ---
