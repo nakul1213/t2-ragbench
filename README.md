@@ -21,30 +21,4 @@ configs:
 
 license: cc-by-4.0
 
-dataset_info:
-  features:
-    id: string
-    context_id: string
-    split: string
-    question: string
-    program_answer: string
-    original_answer: string
-    context: string
-    table: string
-    pre_text: string
-    post_text: string
-    file_name: string
-    company_name: string
-    company_symbol: string
-    report_year: int32
-    page_number: int32
-    company_sector: string
-    company_industry: string
-    company_headquarters: string
-    company_date_added: string
-    company_cik: int32
-    company_founded: string
-  task_categories:
-    - question-answering
-    - table-question-answering
 ---
