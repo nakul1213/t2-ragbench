@@ -16,7 +16,7 @@ configs:
       path: "data/FinQA/test/*"
 - config_name: ConvFinQA
   data_files:
-    - split: all
+    - split: turn_0
       path: "data/ConvFinQA/*"
 
 license: cc-by-4.0
