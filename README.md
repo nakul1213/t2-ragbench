@@ -27,9 +27,9 @@ configs:
     - split: train
       path: "data/TAT-DQA/train/*"
     - split: dev
-    - path: "data/TAT-DQA/dev/*"
+      path: "data/TAT-DQA/dev/*"
     - split: test
-    - path: "data/TAT-DQA/test/*"
+      path: "data/TAT-DQA/test/*"
 
 license: cc-by-4.0
 
