@@ -1,5 +1,5 @@
 ---
-pretty_name: FinQA and ConvFinQA PDF QA
+pretty_name: T2-RAGBench
 tags:
 - pdf
 - question-answering
@@ -18,6 +18,10 @@ configs:
   data_files:
     - split: turn_0
       path: "data/ConvFinQA/*"
+- config_name: VQAonBD
+  data_files:
+    - split: validation_5
+      path: "data/VQAonBD/*"
 
 license: cc-by-4.0
 
