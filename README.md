@@ -10,8 +10,8 @@ configs:
       path: "data/FinQA/test.jsonl"
 - config_name: ConvFinQA
   data_files:
-    - split: all
-      path: "data/ConvFinQA/all.jsonl"
+    - split: turn_0
+      path: "data/ConvFinQA/turn_0.jsonl"
 license: cc-by-4.0
 task_categories:
   - question-answering
