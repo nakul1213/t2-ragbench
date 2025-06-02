@@ -23,48 +23,27 @@ license: cc-by-4.0
 
 dataset_info:
   features:
-    - name: id
-      type: string
-    - name: context_id
-      type: string
-    - name: split
-      type: string
-    - name: question
-      type: string
-    - name: program_answer
-      type: string
-    - name: original_answer
-      type: string
-    - name: context
-      type: string
-    - name: table
-      type: string
-    - name: pre_text
-      type: string
-    - name: post_text
-      type: string
-    - name: file_name
-      type: string  # <- link to the PDF file
-    - name: company_name
-      type: string
-    - name: company_symbol
-      type: string
-    - name: report_year
-      type: int32
-    - name: page_number
-      type: int32
-    - name: company_sector
-      type: string
-    - name: company_industry
-      type: string
-    - name: company_headquarters
-      type: string
-    - name: company_date_added
-      type: string
-    - name: company_cik
-      type: int32
-    - name: company_founded
-      type: string
+    id: string
+    context_id: string
+    split: string
+    question: string
+    program_answer: string
+    original_answer: string
+    context: string
+    table: string
+    pre_text: string
+    post_text: string
+    file_name: string
+    company_name: string
+    company_symbol: string
+    report_year: int32
+    page_number: int32
+    company_sector: string
+    company_industry: string
+    company_headquarters: string
+    company_date_added: string
+    company_cik: int32
+    company_founded: string
   task_categories:
     - question-answering
     - table-question-answering
