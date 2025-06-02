@@ -22,6 +22,14 @@ configs:
   data_files:
     - split: validation_5
       path: "data/VQAonBD/*"
+- config_name: TAT-DQA
+  data_files:
+    - split: train
+      path: "data/TAT-DQA/train/*"
+    - split: dev
+    - path: "data/TAT-DQA/dev/*"
+    - split: test
+    - path: "data/TAT-DQA/test/*"
 
 license: cc-by-4.0
 
