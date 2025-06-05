@@ -37,11 +37,14 @@ license: cc-by-4.0
 # Dataset Card for T2-RAGBench
 
 ## Table of Contents
+
 - [Dataset Card for T2-RAGBench](#dataset-card-for-t2-ragbench)
   - [Table of Contents](#table-of-contents)
   - [Dataset Description](#dataset-description)
     - [Dataset Summary](#dataset-summary)
-    - [Supported Tasks and Leaderboards](#supported-tasks-and-leaderboards)
+    - [Supported Tasks](#supported-tasks)
+    - [Leaderboards](#leaderboards)
+    - [PDF Files](#pdf-files)
     - [Languages](#languages)
   - [Dataset Structure](#dataset-structure)
     - [Data Instances](#data-instances)
@@ -69,14 +72,26 @@ license: cc-by-4.0
 ## Dataset Description
 
 ### Dataset Summary
+
 T2-RAGBench is a benchmark dataset designed to evaluate Retrieval-Augmented Generation (RAG) on financial documents containing both text and tables. It consists of **32,908** context-independent question-answer pairs and over **9000** documents derived from four curated datasets: FinQA, ConvFinQA, VQAonBD, and TAT-DQA. Each instance includes a reformulated question, a verified answer, and its supporting context composed of textual and tabular information. It is also possible to use the pdfs directly, as the dataset includes the original PDF files.
 
-### Supported Tasks and Leaderboards
+### Supported Tasks
+
 - Question Answering (QA)
 - Table-based Question Answering (TableQA)
 - Retrieval-Augmented Generation (RAG)
 
+### Leaderboards
+
+You can submit your results to the [T2-RAGBench leaderboard](https://t2ragbench.demo.hcds.uni-hamburg.de) to compare your model's performance against others.
+The submission guidelines are available on the leaderboard page.
+
+### PDF Files
+
+The dataset includes original PDF files from which the text and tables were extracted. These files can be used for direct document-based tasks or to verify the context of the questions. To download the PDF files clone the this repository and all files will be available in the `data` directory. The files are organized by dataset and split, matching the structure of the dataset.
+
 ### Languages
+
 - English
 
 ---
@@ -84,6 +99,7 @@ T2-RAGBench is a benchmark dataset designed to evaluate Retrieval-Augmented Gene
 ## Dataset Structure
 
 ### Data Instances
+
 Each instance contains a unique identifier, a question, a context (text and table), and a verified answer.
 
 ### Data Fields
@@ -118,6 +134,7 @@ For each subset, each sample contains the following fields:
 #### VQAonBD Only
 
 All samples are table-only, so the following fields are not included:
+
 - `table`, `pre_text`, `post_text`
 
 #### TAT-DQA Only
@@ -134,23 +151,28 @@ All samples are table-only, so the following fields are not included:
 | ConvFinQA  | Finance | 1,806       | 3,458      | 890.9            | 30.9                  |
 | VQAonBD    | Finance | 1,777       | 9,820      | 460.3            | 43.5                  |
 | TAT-DQA    | Finance | 2,723       | 11,349     | 915.3            | 31.7                  |
+| **Total**  |         | **8,095**   | **32,908** | **803.2**        | **36.3**              |
 
 ---
 
 ## Dataset Creation
 
 ### Curation Rationale
+
 Most existing QA datasets rely on oracle-contexts, which limit their ability to evaluate retrieval quality. T2-RAGBench transforms questions into a context-independent form to evaluate both retrieval and reasoning.
 
 ### Source Data
+
 Selected from existing QA datasets: FinQA, ConvFinQA, VQAonBD, TAT-DQA. FinQA and ConvFinQA are based on FinTabNet. VQAonBD includes difficult table-only samples. TAT-DQA is a diverse QA set with a focus on numerical answers.
 
 ### Annotations
+
 Questions were reformulated with LLaMA 3.3-70B to ensure context-independence. Human annotators verified a random subset of examples. Reformulated questions showed >80% context-independence compared to <10% in the originals.
 
 ---
 
 ## Personal and Sensitive Information
+
 Documents originate from public financial filings. No sensitive or personal user data is included. Entity names are real company names extracted from SEC filings.
 
 ---
@@ -158,12 +180,15 @@ Documents originate from public financial filings. No sensitive or personal user
 ## Considerations for Using the Data
 
 ### Social Impact of Dataset
+
 T2-RAGBench encourages the development of RAG systems capable of reasoning over complex, real-world documents, such as those found in finance.
 
 ### Discussion of Biases
+
 The dataset focuses on financial documents, and domain-specific biases such as consistent formats or terminology may limit generalizability.
 
 ### Other Known Limitations
+
 - Reformulated questions are LLM-generated  
 - Performance evaluations may be influenced by prompt templates  
 - Dataset focused on finance domain only  
@@ -174,9 +199,11 @@ The dataset focuses on financial documents, and domain-specific biases such as c
 
 
 ### Licensing Information
+
 CC-BY-4.0
 
 ### Citation Information
+
 ```
 @misc{t2ragbench2024,
   title={T2-RAGBench: Text-and-Table Benchmark for Evaluating Retrieval-Augmented Generation},
@@ -196,3 +223,4 @@ This benchmark builds upon the following datasets:
 - [ConvFinQA](https://github.com/czyssrs/ConvFinQA): Conversational QA extension of FinQA  
 - [VQAonBD](https://ilocr.iiit.ac.in/vqabd/dataset.html): Visual QA over business documents  
 - [TAT-DQA](https://nextplusplus.github.io/TAT-DQA/): Hybrid document QA with tables and text
+
