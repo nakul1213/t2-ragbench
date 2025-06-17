@@ -217,9 +217,6 @@ CC-BY-4.0
 ```
 
 ### Contributions
-
-Thanks to the authors of **T2-RAGBench** for creating this benchmark.
-
 This benchmark builds upon the following datasets:
 
 - [FinQA](https://github.com/czyssrs/FinQA): Numerical reasoning over financial documents  
