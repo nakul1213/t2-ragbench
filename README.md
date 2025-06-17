@@ -205,11 +205,14 @@ CC-BY-4.0
 ### Citation Information
 
 ```
-@misc{t2ragbench2024,
-  title={T2-RAGBench: Text-and-Table Benchmark for Evaluating Retrieval-Augmented Generation},
-  author={Anonymous},
-  year={2024},
-  url={https://anonymous.4open.science/r/g4kmu-paper-D5F8/}
+@misc{strich2025t2ragbenchtextandtablebenchmarkevaluating,
+      title={T$^2$-RAGBench: Text-and-Table Benchmark for Evaluating Retrieval-Augmented Generation}, 
+      author={Jan Strich and Enes Kutay Isgorur and Maximilian Trescher and Chris Biemann and Martin Semmann},
+      year={2025},
+      eprint={2506.12071},
+      archivePrefix={arXiv},
+      primaryClass={cs.IR},
+      url={https://arxiv.org/abs/2506.12071}, 
 }
 ```
 
