@@ -64,6 +64,9 @@ license: cc-by-4.0
 
 ---
 
+## IMPORTANT NOTICE:
+We deleted VQAonBD from the dataset due to low quality of the question reformulations. If you still want to use it you will find the data in the previous commit history.
+
 ## Dataset Description
 
 ### Dataset Summary
