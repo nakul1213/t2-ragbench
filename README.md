@@ -18,10 +18,6 @@ configs:
   data_files:
     - split: turn_0
       path: "data/ConvFinQA/*"
-- config_name: VQAonBD
-  data_files:
-    - split: validation_5
-      path: "data/VQAonBD/*"
 - config_name: TAT-DQA
   data_files:
     - split: train
@@ -50,7 +46,6 @@ license: cc-by-4.0
     - [Data Instances](#data-instances)
     - [Data Fields](#data-fields)
       - [FinQA and ConvFinQA Only](#finqa-and-convfinqa-only)
-      - [VQAonBD Only](#vqaonbd-only)
       - [TAT-DQA Only](#tat-dqa-only)
     - [Data Splits](#data-splits)
   - [Dataset Creation](#dataset-creation)
@@ -73,7 +68,7 @@ license: cc-by-4.0
 
 ### Dataset Summary
 
-T2-RAGBench is a benchmark dataset designed to evaluate Retrieval-Augmented Generation (RAG) on financial documents containing both text and tables. It consists of **32,908** context-independent question-answer pairs and over **9000** documents derived from four curated datasets: FinQA, ConvFinQA, VQAonBD, and TAT-DQA. Each instance includes a reformulated question, a verified answer, and its supporting context composed of textual and tabular information. It is also possible to use the pdfs directly, as the dataset includes the original PDF files.
+T2-RAGBench is a benchmark dataset designed to evaluate Retrieval-Augmented Generation (RAG) on financial documents containing both text and tables. It consists of **23,088** context-independent question-answer pairs and over **7300** documents derived from three curated datasets: FinQA, ConvFinQA, and TAT-DQA. Each instance includes a reformulated question, a verified answer, and its supporting context composed of textual and tabular information. It is also possible to use the pdfs directly, as the dataset includes the original PDF files.
 
 ### Supported Tasks
 
@@ -131,11 +126,6 @@ For each subset, each sample contains the following fields:
 - `company_cik`: Central Index Key used by the SEC for company identification  
 - `company_founded`: Year the company was founded  
 
-#### VQAonBD Only
-
-All samples are table-only, so the following fields are not included:
-
-- `table`, `pre_text`, `post_text`
 
 #### TAT-DQA Only
 
@@ -149,7 +139,6 @@ All samples are table-only, so the following fields are not included:
 |------------|---------|-------------|------------|------------------|-----------------------|
 | FinQA      | Finance | 2,789       | 8,281      | 950.4            | 39.2                  |
 | ConvFinQA  | Finance | 1,806       | 3,458      | 890.9            | 30.9                  |
-| VQAonBD    | Finance | 1,777       | 9,820      | 460.3            | 43.5                  |
 | TAT-DQA    | Finance | 2,723       | 11,349     | 915.3            | 31.7                  |
 | **Total**  |         | **8,095**   | **32,908** | **803.2**        | **36.3**              |
 
@@ -163,7 +152,7 @@ Most existing QA datasets rely on oracle-contexts, which limit their ability to 
 
 ### Source Data
 
-Selected from existing QA datasets: FinQA, ConvFinQA, VQAonBD, TAT-DQA. FinQA and ConvFinQA are based on FinTabNet. VQAonBD includes difficult table-only samples. TAT-DQA is a diverse QA set with a focus on numerical answers.
+Selected from existing QA datasets: FinQA, ConvFinQA, TAT-DQA. FinQA and ConvFinQA are based on FinTabNet. TAT-DQA is a diverse QA set with a focus on numerical answers.
 
 ### Annotations
 
@@ -221,6 +210,5 @@ This benchmark builds upon the following datasets:
 
 - [FinQA](https://github.com/czyssrs/FinQA): Numerical reasoning over financial documents  
 - [ConvFinQA](https://github.com/czyssrs/ConvFinQA): Conversational QA extension of FinQA  
-- [VQAonBD](https://ilocr.iiit.ac.in/vqabd/dataset.html): Visual QA over business documents  
 - [TAT-DQA](https://nextplusplus.github.io/TAT-DQA/): Hybrid document QA with tables and text
 
