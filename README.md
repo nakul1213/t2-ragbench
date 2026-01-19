@@ -1,36 +1,42 @@
 ---
+license: cc-by-4.0
 pretty_name: T2-RAGBench
+task_categories:
+- table-question-answering
+- question-answering
+language:
+- en
 tags:
 - pdf
-- question-answering
-- table-question-answering
-
+- finance
+- rag
+arxiv: 2506.12071
 configs:
 - config_name: FinQA
   data_files:
-    - split: train
-      path: "data/FinQA/train/*"
-    - split: dev
-      path: "data/FinQA/dev/*"
-    - split: test
-      path: "data/FinQA/test/*"
+  - split: train
+    path: data/FinQA/train/*
+  - split: dev
+    path: data/FinQA/dev/*
+  - split: test
+    path: data/FinQA/test/*
 - config_name: ConvFinQA
   data_files:
-    - split: turn_0
-      path: "data/ConvFinQA/*"
+  - split: turn_0
+    path: data/ConvFinQA/*
 - config_name: TAT-DQA
   data_files:
-    - split: train
-      path: "data/TAT-DQA/train/*"
-    - split: dev
-      path: "data/TAT-DQA/dev/*"
-    - split: test
-      path: "data/TAT-DQA/test/*"
-
-license: cc-by-4.0
-
+  - split: train
+    path: data/TAT-DQA/train/*
+  - split: dev
+    path: data/TAT-DQA/dev/*
+  - split: test
+    path: data/TAT-DQA/test/*
 ---
+
 # Dataset Card for T2-RAGBench
+
+[**Project Page**](https://t2ragbench.demo.hcds.uni-hamburg.de) | [**Paper**](https://huggingface.co/papers/2506.12071) | [**Code**](https://github.com/uhh-hcds/g4kmu-paper)
 
 ## Table of Contents
 
@@ -196,7 +202,7 @@ CC-BY-4.0
 
 ### Citation Information
 
-```
+```bibtex
 @misc{strich2025t2ragbenchtextandtablebenchmarkevaluating,
       title={T$^2$-RAGBench: Text-and-Table Benchmark for Evaluating Retrieval-Augmented Generation}, 
       author={Jan Strich and Enes Kutay Isgorur and Maximilian Trescher and Chris Biemann and Martin Semmann},
@@ -214,4 +220,3 @@ This benchmark builds upon the following datasets:
 - [FinQA](https://github.com/czyssrs/FinQA): Numerical reasoning over financial documents  
 - [ConvFinQA](https://github.com/czyssrs/ConvFinQA): Conversational QA extension of FinQA  
 - [TAT-DQA](https://nextplusplus.github.io/TAT-DQA/): Hybrid document QA with tables and text
-
