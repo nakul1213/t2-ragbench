@@ -195,6 +195,9 @@ The dataset focuses on financial documents, and domain-specific biases such as c
 
 ## Additional Information
 
+We also have converted other SOTA benchmark in the same format.
+They can be found in our collection:
+https://huggingface.co/collections/G4KMU/rag-datasets
 
 ### Licensing Information
 
