@@ -206,14 +206,25 @@ CC-BY-4.0
 ### Citation Information
 
 ```bibtex
-@misc{strich2025t2ragbenchtextandtablebenchmarkevaluating,
-      title={T$^2$-RAGBench: Text-and-Table Benchmark for Evaluating Retrieval-Augmented Generation}, 
-      author={Jan Strich and Enes Kutay Isgorur and Maximilian Trescher and Chris Biemann and Martin Semmann},
-      year={2025},
-      eprint={2506.12071},
-      archivePrefix={arXiv},
-      primaryClass={cs.IR},
-      url={https://arxiv.org/abs/2506.12071}, 
+@inproceedings{strich-etal-2026-t2,
+    title = "T$^2$-{RAGB}ench: Text-and-Table Benchmark for Evaluating Retrieval-Augmented Generation",
+    author = "Strich, Jan  and
+      Isgorur, Enes Kutay  and
+      Trescher, Maximilian  and
+      Biemann, Chris  and
+      Semmann, Martin",
+    editor = "Demberg, Vera  and
+      Inui, Kentaro  and
+      Marquez, Llu{\'i}s",
+    booktitle = "Proceedings of the 19th Conference of the {E}uropean Chapter of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)",
+    month = mar,
+    year = "2026",
+    address = "Rabat, Morocco",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.eacl-long.8/",
+    doi = "10.18653/v1/2026.eacl-long.8",
+    pages = "165--191",
+    ISBN = "979-8-89176-380-7"
 }
 ```
 
