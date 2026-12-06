@@ -234,3 +234,99 @@ This benchmark builds upon the following datasets:
 - [FinQA](https://github.com/czyssrs/FinQA): Numerical reasoning over financial documents  
 - [ConvFinQA](https://github.com/czyssrs/ConvFinQA): Conversational QA extension of FinQA  
 - [TAT-DQA](https://nextplusplus.github.io/TAT-DQA/): Hybrid document QA with tables and text
+
+## ConvFinQA ingestion pipeline
+
+The repository includes a modular ingestion package for downloading the
+`ConvFinQA` configuration, retrieving its referenced financial reports,
+extracting structured text/tables, and writing traceable QA-to-source mappings.
+
+### Verified source layout
+
+The Hugging Face configuration currently exposes one split, `turn_0`, with
+3,458 records and 21 fields. The records contain 1,806 distinct `file_name`
+references and 1,806 distinct `context_id` values. A source reference such as
+`pdf/JKHY/2009/page_28.pdf` resolves to
+`data/ConvFinQA/pdf/JKHY/2009/page_28.pdf` in the same Hugging Face dataset
+repository; the referenced PDF was verified to be downloadable. The dataset
+repository contains the original PDF assets as well as tabular dataset files.
+Only individual source files referenced by selected records are retrieved by
+the pipeline; it does not clone the full multi-gigabyte repository.
+
+The transformed ConvFinQA rows include `program_answer` (the numeric answer),
+`original_answer`, `context`, `table`, `pre_text`, and `post_text`. They do not
+provide a separate gold-evidence field or the original step-by-step reasoning
+program. The mapper preserves those fields when supplied by another source, but
+does not infer or fabricate them. The available context and table are retained
+separately as benchmark evidence.
+
+### Setup and run
+
+Use the project interpreter or another Python 3.10+ environment:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
+```
+
+Run all configured splits and retrieve/parse source files:
+
+```powershell
+python -m ingestion.cli
+```
+
+Run one split, use a specific immutable Hub commit, or smoke-test a few records:
+
+```powershell
+python -m ingestion.cli --split turn_0 --revision <commit-sha> --max-records 10
+```
+
+To download/map only the benchmark rows without retrieving source documents:
+
+```powershell
+python -m ingestion.cli --skip-source-downloads
+```
+
+Default settings are in [configs/convfinqa.json](configs/convfinqa.json). CLI
+arguments override configuration values. The dataset revision is resolved to a
+commit SHA when Hub metadata is available and recorded in the raw cache's
+`dataset_snapshot.json`; pass a commit SHA explicitly for an exactly repeatable
+future run. Hugging Face's cache is reused to avoid duplicate downloads.
+
+### Architecture and outputs
+
+- `ingestion/downloader.py` loads a named split or all splits into the Hugging
+  Face cache and records the resolved revision.
+- `ingestion/source_retriever.py` safely resolves dataset paths and downloads
+  referenced files individually from the dataset repository.
+- `ingestion/parsers/` contains independent PDF, HTML, CSV, and Excel parsers.
+  PDF parsing retains page boundaries, uses PyMuPDF table detection, and marks
+  repeated table headers as likely continuations. If automatic PDF table
+  detection is unavailable, the curated ConvFinQA Markdown table is kept as a
+  structured table with its provenance recorded. HTML, CSV, and Excel tables
+  keep headers and rows separate. Excel supports `.xlsx` and `.xlsm` through
+  `openpyxl`.
+- `ingestion/normalizer.py` creates deterministic document IDs and the common
+  document schema (`document_id`, `source_id`, `source_name`, `document_type`,
+  `page_number`, `section`, `content`, `tables`, and `metadata`).
+- `ingestion/mapper.py` preserves answers, source/context references, benchmark
+  text/table, available evidence/program fields, and source metadata. Mapping
+  statuses distinguish `parsed`, `referenced`, `source_missing`, `parse_failed`,
+  and `missing_reference`.
+- `ingestion/validation.py` checks empty documents, missing table headers,
+  malformed numeric cells, duplicate document IDs, and parsed mapping targets.
+- `ingestion/pipeline.py` coordinates processing and atomically writes outputs.
+
+Generated data is kept under ignored `data/` paths and is not intended for Git:
+
+- `data/raw/hf-datasets/`: Hugging Face datasets cache and resolved snapshot.
+- `data/raw/hf-hub/`: individually retrieved source-file cache.
+- `data/processed/ConvFinQA/<split>/documents.jsonl`: normalized source pages.
+- `data/processed/ConvFinQA/<split>/mappings.jsonl`: benchmark records and
+  document mapping status.
+- `data/processed/ConvFinQA/<split>/report.json`: download, parse, table, and
+  validation counts with up to 100 detailed validation examples.
+
+Reruns reuse both caches and replace generated JSONL/report artifacts atomically.
+For a smoke test, run `python -m pytest` after installing
+`requirements-dev.txt`.
